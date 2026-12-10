@@ -12,7 +12,7 @@ pipeline {
     stages {
         stage('Checkout Code') {
             steps {
-                git branch: 'main', url: 'https://github.com'
+                git branch: 'main', url: 'https://github.com/Zashohub/Zaher-Express-CICD.git'
             }
         }
         stage('Install Dependencies') {
