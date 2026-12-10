@@ -1,8 +1,5 @@
 pipeline {
     agent any
-    tools {
-        nodejs 'NodeJS'
-    }
     stages {
         stage('Checkout Code') {
             steps {
@@ -22,7 +19,7 @@ pipeline {
         stage('Deploy with PM2') {
             steps {
                 sh '''
-                sudo -u ubuntu bash -c "cd /home/ubuntu/apps/Zaher-Express-CICD && git pull origin main && npm install && BACKEND_URL='http://localhost:5000/submit' pm2 restart express-frontend --update-env && pm2 save"
+                sudo -u ubuntu bash -c "cd /home/ubuntu/apps/Zaher-Express-CICD && git fetch origin main && git reset --hard origin/main && npm install && BACKEND_URL='http://localhost:5000/submit' pm2 restart express-frontend --update-env && pm2 save"
                 '''
             }
         }
