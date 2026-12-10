@@ -7,6 +7,7 @@ pipeline {
         APP_ENV = "production"
         BACKEND_URL = "http://localhost:5000/submit"
         PORT = "3000"
+        PM2_HOME = "/home/ubuntu/.pm2"
     }
     stages {
         stage('Checkout Code') {
@@ -27,7 +28,7 @@ pipeline {
         stage('Deploy with PM2') {
             steps {
                 sh '''
-                cd /home/ubuntu/Zaher-Express-CICD
+                cd /home/ubuntu/apps/Zaher-Express-CICD
                 git pull origin main
                 npm install
                 BACKEND_URL="http://localhost:5000/submit" pm2 restart express-frontend --update-env || BACKEND_URL="http://localhost:5000/submit" pm2 start server.js --name express-frontend
